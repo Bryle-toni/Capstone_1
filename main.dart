@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-// import 'package:my_app/admin_loginpage.dart';
-// import 'package:my_app/user_loginpage.dart';
-import 'package:my_app/user_info.dart';
+import 'package:my_app/Admin/admin_dashboard.dart';
+import 'package:my_app/User/user_dashboard.dart';
+import 'package:my_app/Staff/staff_dashboard.dart';
+import 'package:my_app/User/user_info.dart';
 
 void main() {
   runApp(const MyApp());
@@ -19,8 +20,6 @@ class MyApp extends StatelessWidget {
         
         colorScheme: ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 211, 207, 126)),
       ),
-      // home: UserLoginpage()
-      // home: AdminLoginpage()
       home: UserInfo()
 
     );

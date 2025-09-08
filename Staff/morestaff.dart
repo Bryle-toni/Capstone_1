@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:my_app/Staff/staff_info.dart';
+import 'package:my_app/Staff/staff_dashboard.dart';
+import 'package:my_app/Staff/staff_loginpage.dart';
 
-class StaffDashboard extends StatefulWidget {
-  const StaffDashboard({super.key});
+class StaffMorePage extends StatefulWidget {
+  const StaffMorePage({super.key});
 
   @override
-  State<StaffDashboard> createState() => _StaffDashboardState();
+  State<StaffMorePage> createState() => _StaffMorePageState();
 }
 
-class _StaffDashboardState extends State<StaffDashboard> {
+class _StaffMorePageState extends State<StaffMorePage> {
   int _selectedIndex = 0;
 
   void _onItemTapped(int index) {
@@ -19,15 +22,17 @@ class _StaffDashboardState extends State<StaffDashboard> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // 🔹 Main content
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+        child: GridView.count(
+          crossAxisCount: 2, // 2x2 grid
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
           children: [
-            _buildNeuButton("View Logs", Icons.manage_accounts, const ViewLogsPage()),
-            const SizedBox(height: 20),
-            _buildNeuButton("Manage Information", Icons.info_outline, const ManageInformationPage()),
+            _buildNeuButton("Edit Profile", Icons.person_outline, const EditProfilePage()),
+            _buildNeuButton("User Agreements", Icons.assignment, const UserAgreementsPage()),
+            _buildNeuButton("Feedback", Icons.comment, const FeedbackPage()),
+            _buildNeuButton("Log Out", Icons.logout, const LogoutPage()), 
           ],
         ),
       ),
@@ -53,7 +58,12 @@ class _StaffDashboardState extends State<StaffDashboard> {
           children: [
             IconButton(
               icon: const Icon(Icons.home, color: Colors.black),
-              onPressed: () => _onItemTapped(0),
+              onPressed: () {
+                Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const StaffDashboard()),
+                );
+              },
             ),
             IconButton(
               icon: const Icon(Icons.location_on, color: Colors.black),
@@ -62,11 +72,20 @@ class _StaffDashboardState extends State<StaffDashboard> {
             const SizedBox(width: 48), // space for FAB
             IconButton(
               icon: const Icon(Icons.article, color: Colors.black),
-              onPressed: () => _onItemTapped(2),
+              onPressed: () {
+                Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const StaffInfo()),
+                );
+              }, 
             ),
             IconButton(
               icon: const Icon(Icons.more_horiz, color: Colors.black),
-              onPressed: () => _onItemTapped(3),
+              onPressed: () {
+              if (ModalRoute.of(context)?.settings.name != '/more') {
+                  Navigator.pushReplacementNamed(context, '/more');
+                  }
+                },
             ),
           ],
         ),
@@ -74,7 +93,6 @@ class _StaffDashboardState extends State<StaffDashboard> {
     );
   }
 
-  // 🔹 Reusable Neumorphism Button with Navigation
   Widget _buildNeuButton(String text, IconData icon, Widget page) {
     return GestureDetector(
       onTap: () {
@@ -84,11 +102,10 @@ class _StaffDashboardState extends State<StaffDashboard> {
         );
       },
       child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: const Color(0xFFE0E0E0),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
               color: Colors.grey.shade500,
@@ -102,15 +119,16 @@ class _StaffDashboardState extends State<StaffDashboard> {
             ),
           ],
         ),
-        child: Row(
+        child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: Colors.black54),
-            const SizedBox(width: 10),
+            Icon(icon, color: Colors.black, size: 40),
+            const SizedBox(height: 10),
             Text(
               text,
+              textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 16,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: Colors.black87,
               ),
@@ -122,29 +140,27 @@ class _StaffDashboardState extends State<StaffDashboard> {
   }
 }
 
-// 🔹 Placeholder Pages
-
-class ViewLogsPage extends StatelessWidget {
-  const ViewLogsPage({super.key});
-
+// 🔹 Placeholder pages for navigation
+class EditProfilePage extends StatelessWidget {
+  const EditProfilePage({super.key});
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("View Logs")),
-      body: const Center(child: Text("View Logs Page")),
-    );
-  }
+  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text("Edit Profile")));
 }
 
-
-class ManageInformationPage extends StatelessWidget {
-  const ManageInformationPage({super.key});
-
+class UserAgreementsPage extends StatelessWidget {
+  const UserAgreementsPage({super.key});
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Manage Information")),
-      body: const Center(child: Text("Manage Information Page")),
-    );
-  }
+  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text("User Agreements")));
+}
+
+class FeedbackPage extends StatelessWidget {
+  const FeedbackPage({super.key});
+  @override
+  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text("Feedback")));
+}
+
+class LogoutPage extends StatelessWidget {
+  const LogoutPage({super.key});
+  @override
+  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text("Log out")));
 }

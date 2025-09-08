@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class AdminDashboard extends StatefulWidget {
-  const AdminDashboard({super.key});
+class StaffDashboard extends StatefulWidget {
+  const StaffDashboard({super.key});
 
   @override
-  State<AdminDashboard> createState() => _AdminDashboardState();
+  State<StaffDashboard> createState() => _StaffDashboardState();
 }
 
-class _AdminDashboardState extends State<AdminDashboard> {
+class _StaffDashboardState extends State<StaffDashboard> {
   int _selectedIndex = 0;
 
   void _onItemTapped(int index) {
@@ -25,9 +25,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _buildNeuButton("Manage Account", Icons.manage_accounts, const ManageAccountPage()),
-            const SizedBox(height: 20),
-            _buildNeuButton("View Logs", Icons.history, const ViewLogsPage()),
+            _buildNeuButton("View Logs", Icons.manage_accounts, const ViewLogsPage()),
             const SizedBox(height: 20),
             _buildNeuButton("Manage Information", Icons.info_outline, const ManageInformationPage()),
           ],
@@ -55,7 +53,11 @@ class _AdminDashboardState extends State<AdminDashboard> {
           children: [
             IconButton(
               icon: const Icon(Icons.home, color: Colors.black),
-              onPressed: () => _onItemTapped(0),
+              onPressed: () {
+              if (ModalRoute.of(context)?.settings.name != '/home') {
+                  Navigator.pushReplacementNamed(context, '/home');
+                  }
+                },
             ),
             IconButton(
               icon: const Icon(Icons.location_on, color: Colors.black),
@@ -63,12 +65,20 @@ class _AdminDashboardState extends State<AdminDashboard> {
             ),
             const SizedBox(width: 48), // space for FAB
             IconButton(
-              icon: const Icon(Icons.article, color: Colors.black),
-              onPressed: () => _onItemTapped(2),
+              icon: const Icon(Icons.home, color: Colors.black),
+              onPressed: () {
+                if (_selectedIndex != 0) {
+                _onItemTapped(2);
+                }
+              },
             ),
             IconButton(
-              icon: const Icon(Icons.more_horiz, color: Colors.black),
-              onPressed: () => _onItemTapped(3),
+              icon: const Icon(Icons.home, color: Colors.black),
+              onPressed: () {
+                if (_selectedIndex != 0) {
+                _onItemTapped(3);
+                }
+              },
             ),
           ],
         ),
@@ -126,18 +136,6 @@ class _AdminDashboardState extends State<AdminDashboard> {
 
 // 🔹 Placeholder Pages
 
-class ManageAccountPage extends StatelessWidget {
-  const ManageAccountPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Manage Account")),
-      body: const Center(child: Text("Manage Account Page")),
-    );
-  }
-}
-
 class ViewLogsPage extends StatelessWidget {
   const ViewLogsPage({super.key});
 
@@ -149,6 +147,7 @@ class ViewLogsPage extends StatelessWidget {
     );
   }
 }
+
 
 class ManageInformationPage extends StatelessWidget {
   const ManageInformationPage({super.key});
