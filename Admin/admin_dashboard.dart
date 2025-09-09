@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:my_app/Admin/admin_info.dart';
-import 'package:my_app/Admin/moreadmin.dart';
+import 'package:pup_sight/Capstone-Prototype/Admin/admin_info.dart';
+import 'package:pup_sight/Capstone-Prototype/Admin/moreadmin.dart';
+import 'package:pup_sight/Capstone-Prototype/Admin/manage_info.dart';
 
 class AdminDashboard extends StatefulWidget {
   const AdminDashboard({super.key});
@@ -27,11 +28,19 @@ class _AdminDashboardState extends State<AdminDashboard> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _buildNeuButton("Manage Account", Icons.manage_accounts, const ManageAccountPage()),
+            _buildNeuButton(
+              "Manage Account",
+              Icons.manage_accounts,
+              const ManageAccountPage(),
+            ),
             const SizedBox(height: 20),
             _buildNeuButton("View Logs", Icons.history, const ViewLogsPage()),
             const SizedBox(height: 20),
-            _buildNeuButton("Manage Information", Icons.info_outline, const ManageInformationPage()),
+            _buildNeuButton(
+              "Manage Information",
+              Icons.info_outline,
+              const ManageInformationPage(),
+            ),
           ],
         ),
       ),
@@ -58,10 +67,10 @@ class _AdminDashboardState extends State<AdminDashboard> {
             IconButton(
               icon: const Icon(Icons.home, color: Colors.black),
               onPressed: () {
-              if (ModalRoute.of(context)?.settings.name != '/home') {
+                if (ModalRoute.of(context)?.settings.name != '/home') {
                   Navigator.pushReplacementNamed(context, '/home');
-                  }
-                },
+                }
+              },
             ),
             IconButton(
               icon: const Icon(Icons.location_on, color: Colors.black),
@@ -72,8 +81,8 @@ class _AdminDashboardState extends State<AdminDashboard> {
               icon: const Icon(Icons.article, color: Colors.black),
               onPressed: () {
                 Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const AdminInfo()),
+                  context,
+                  MaterialPageRoute(builder: (context) => const AdminInfo()),
                 );
               },
             ),
@@ -81,8 +90,10 @@ class _AdminDashboardState extends State<AdminDashboard> {
               icon: const Icon(Icons.more_horiz, color: Colors.black),
               onPressed: () {
                 Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const AdminMorePage()),
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const AdminMorePage(),
+                  ),
                 );
               },
             ),
@@ -96,10 +107,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
   Widget _buildNeuButton(String text, IconData icon, Widget page) {
     return GestureDetector(
       onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => page),
-        );
+        Navigator.push(context, MaterialPageRoute(builder: (context) => page));
       },
       child: Container(
         width: double.infinity,
@@ -173,7 +181,17 @@ class ManageInformationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Manage Information")),
-      body: const Center(child: Text("Manage Information Page")),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ManageInfoPage()),
+            );
+          },
+          child: const Text("Open Manage Info Page"),
+        ),
+      ),
     );
   }
 }

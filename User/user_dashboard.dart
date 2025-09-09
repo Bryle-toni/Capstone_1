@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:my_app/User/moreuser.dart';
-import 'package:my_app/User/user_info.dart';
-import 'package:my_app/User/tutorialpage.dart';
+import 'package:pup_sight/Capstone-Prototype/User/moreuser.dart';
+import 'package:pup_sight/Capstone-Prototype/User/user_info.dart';
+import 'package:pup_sight/Capstone-Prototype/User/tutorialpage.dart';
 
 class UserDashboard extends StatefulWidget {
   const UserDashboard({super.key});
@@ -104,10 +104,10 @@ class _UserDashboardState extends State<UserDashboard> {
             IconButton(
               icon: const Icon(Icons.home, color: Colors.black),
               onPressed: () {
-              if (ModalRoute.of(context)?.settings.name != '/home') {
+                if (ModalRoute.of(context)?.settings.name != '/home') {
                   Navigator.pushReplacementNamed(context, '/home');
-                  }
-                },
+                }
+              },
             ),
             IconButton(
               icon: const Icon(Icons.location_on, color: Colors.black),
@@ -119,7 +119,7 @@ class _UserDashboardState extends State<UserDashboard> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const UserInfo()),
+                  MaterialPageRoute(builder: (context) => UserInfo()),
                 );
               },
             ),

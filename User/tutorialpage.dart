@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:my_app/User/moreuser.dart';
-import 'package:my_app/User/user_info.dart';
-import 'package:my_app/User/user_dashboard.dart'; // for back navigation
+import 'package:pup_sight/Capstone-Prototype/User/moreuser.dart';
+import 'package:pup_sight/Capstone-Prototype/User/user_info.dart';
+import 'package:pup_sight/Capstone-Prototype/User/user_dashboard.dart'; // for back navigation
 
 class HowToUsePage extends StatefulWidget {
   const HowToUsePage({super.key});
@@ -109,7 +109,7 @@ class _HowToUsePageState extends State<HowToUsePage> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const UserInfo()),
+                  MaterialPageRoute(builder: (context) => UserInfo()),
                 );
               },
             ),

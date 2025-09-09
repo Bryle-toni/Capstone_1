@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:my_app/User/moreuser.dart';
-import 'package:my_app/User/user_dashboard.dart';
-
-// ------------------ UserInfo Page with Search Bar ------------------
+import 'package:pup_sight/Capstone-Prototype/User/moreuser.dart';
+import 'package:pup_sight/Capstone-Prototype/User/user_dashboard.dart';
+import 'package:pup_sight/Capstone-Prototype/User/user_pfsinfo.dart';
+import 'package:pup_sight/Capstone-Prototype/User/user_buildinga.dart';
+import 'package:pup_sight/Capstone-Prototype/User/user_buildingb.dart';
+import 'package:pup_sight/Capstone-Prototype/User/user_cite.dart';
 
 class UserInfo extends StatefulWidget {
   const UserInfo({super.key});
@@ -15,7 +17,6 @@ class _UserInfoState extends State<UserInfo> {
   String searchQuery = "";
   final TextEditingController _searchController = TextEditingController();
 
-  // List of settings items with title, icon, and destination page
   final List<Map<String, dynamic>> settingsItems = [
     {
       "title": "Professors, Faculty and Staffs Information",
@@ -25,7 +26,7 @@ class _UserInfoState extends State<UserInfo> {
     {
       "title": "Room and Offices Information",
       "icon": Icons.manage_accounts,
-      "page": CampusSelectionPage(),
+      "page": const CampusSelectionPage(), // 🔹 keep navigation here
     },
   ];
 
@@ -37,7 +38,6 @@ class _UserInfoState extends State<UserInfo> {
 
   @override
   Widget build(BuildContext context) {
-    // Filter settings items based on search query (case insensitive)
     final filteredItems = settingsItems.where((item) {
       final title = item["title"] as String;
       return title.toLowerCase().contains(searchQuery.toLowerCase());
@@ -45,12 +45,12 @@ class _UserInfoState extends State<UserInfo> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("User  Info"),
+        title: const Text("User Info"),
         backgroundColor: Colors.yellow[700],
       ),
       body: Column(
         children: [
-          // Search bar
+          // 🔹 Search bar
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: TextField(
@@ -81,11 +81,12 @@ class _UserInfoState extends State<UserInfo> {
             ),
           ),
 
-          // List of filtered settings items
+          // 🔹 Settings list
           Expanded(
             child: ListView.separated(
               itemCount: filteredItems.length,
-              separatorBuilder: (_, __) => const Divider(height: 1, thickness: 0.5),
+              separatorBuilder: (_, __) =>
+                  const Divider(height: 1, thickness: 0.5),
               itemBuilder: (context, index) {
                 final item = filteredItems[index];
                 return ListTile(
@@ -94,11 +95,17 @@ class _UserInfoState extends State<UserInfo> {
                     item["title"] as String,
                     style: const TextStyle(fontSize: 16, color: Colors.black),
                   ),
-                  trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.black54),
+                  trailing: const Icon(
+                    Icons.arrow_forward_ios,
+                    size: 16,
+                    color: Colors.black54,
+                  ),
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => item["page"] as Widget),
+                      MaterialPageRoute(
+                        builder: (context) => item["page"] as Widget,
+                      ),
                     );
                   },
                 );
@@ -108,16 +115,17 @@ class _UserInfoState extends State<UserInfo> {
         ],
       ),
 
+      // 🔹 Floating Action Button
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // TODO: Add camera functionality
-        },
+        onPressed: () {},
+
         shape: const CircleBorder(),
         backgroundColor: Colors.black,
         child: const Icon(Icons.camera_alt, color: Colors.white),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
+      // 🔹 Persistent Bottom Navigation Bar
       bottomNavigationBar: BottomAppBar(
         color: Colors.yellow,
         shape: const CircularNotchedRectangle(),
@@ -128,9 +136,11 @@ class _UserInfoState extends State<UserInfo> {
             IconButton(
               icon: const Icon(Icons.home, color: Colors.black),
               onPressed: () {
-                Navigator.push(
+                Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(builder: (context) => const UserDashboard()),
+                  MaterialPageRoute(
+                    builder: (context) => const UserDashboard(),
+                  ),
                 );
               },
             ),
@@ -139,7 +149,9 @@ class _UserInfoState extends State<UserInfo> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => CampusSelectionPage()),
+                  MaterialPageRoute(
+                    builder: (context) => CampusSelectionPage(),
+                  ),
                 );
               },
             ),
@@ -147,13 +159,16 @@ class _UserInfoState extends State<UserInfo> {
             IconButton(
               icon: const Icon(Icons.article, color: Colors.black),
               onPressed: () {
-                // Add your navigation or functionality here if needed
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => const UserInfo()),
+                );
               },
             ),
             IconButton(
               icon: const Icon(Icons.more_horiz, color: Colors.black),
               onPressed: () {
-                Navigator.push(
+                Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(builder: (context) => const UserMorePage()),
                 );
@@ -166,211 +181,157 @@ class _UserInfoState extends State<UserInfo> {
   }
 }
 
-// ------------------ Professors, Faculty, Staff Info Page ------------------
-
-class PFSInfoPage extends StatefulWidget {
-  const PFSInfoPage({super.key});
-
-  @override
-  State<PFSInfoPage> createState() => _PFSInfoPageState();
-}
-
-class _PFSInfoPageState extends State<PFSInfoPage> {
-  final List<Map<String, String>> professors = [
-    {"name": "Prof. Juan Dela Cruz", "dept": "IT Dept", "email": "juan@pup.edu.ph"},
-    {"name": "Prof. Maria Santos", "dept": "Math Dept", "email": "maria@pup.edu.ph"},
-    {"name": "Prof. Carlos Reyes", "dept": "Physics Dept", "email": "carlos@pup.edu.ph"},
-    {"name": "Prof. Ana Dizon", "dept": "Biology Dept", "email": "ana@pup.edu.ph"},
-    {"name": "Prof. Pedro Garcia", "dept": "History Dept", "email": "pedro@pup.edu.ph"},
-    {"name": "Prof. Rosa Mendoza", "dept": "English Dept", "email": "rosa@pup.edu.ph"},
-    {"name": "Prof. Jose Ramirez", "dept": "Chemistry Dept", "email": "jose@pup.edu.ph"},
-    {"name": "Prof. Liza Aquino", "dept": "Philosophy Dept", "email": "liza@pup.edu.ph"},
-    {"name": "Prof. Mark Villanueva", "dept": "PE Dept", "email": "mark@pup.edu.ph"},
-    {"name": "Prof. Grace Lopez", "dept": "Business Dept", "email": "grace@pup.edu.ph"},
-  ];
-
-  String searchQuery = "";
-
-  @override
-  Widget build(BuildContext context) {
-    final filteredProfessors = professors
-        .where((prof) =>
-            prof["name"]!.toLowerCase().contains(searchQuery.toLowerCase()) ||
-            prof["dept"]!.toLowerCase().contains(searchQuery.toLowerCase()))
-        .toList();
-
-    return Scaffold(
-      appBar: AppBar(title: const Text("Professors, Faculty and Staffs")),
-      body: Column(
-        children: [
-          // Search Bar
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: "Search professor...",
-                prefixIcon: const Icon(Icons.search),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-              onChanged: (value) {
-                setState(() {
-                  searchQuery = value;
-                });
-              },
-            ),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              child: ExpansionPanelList.radio(
-                expandedHeaderPadding: const EdgeInsets.symmetric(vertical: 4),
-                children: filteredProfessors.map<ExpansionPanelRadio>((prof) {
-                  return ExpansionPanelRadio(
-                    value: prof["name"]!,
-                    headerBuilder: (context, isExpanded) {
-                      return ListTile(
-                        leading: const Icon(Icons.person, color: Colors.blue),
-                        title: Text(prof["name"]!,
-                            style: const TextStyle(fontWeight: FontWeight.bold)),
-                      );
-                    },
-                    body: Column(
-                      children: [
-                        ListTile(title: Text("Department: ${prof["dept"]}")),
-                        ListTile(title: Text("Email: ${prof["email"]}")),
-                      ],
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 // ------------------ Campus Selection Page ------------------
+class CampusSelectionPage extends StatefulWidget {
+  const CampusSelectionPage({super.key});
 
-class CampusSelectionPage extends StatelessWidget {
+  @override
+  State<CampusSelectionPage> createState() => _CampusSelectionPageState();
+}
+
+class _CampusSelectionPageState extends State<CampusSelectionPage> {
+  String? selectedCampus;
+  String? selectedBuilding;
+
   final List<String> campuses = ["PUP MAIN", "PUP CITE"];
+  final Map<String, List<String>> buildings = {
+    "PUP MAIN": ["Building A", "Building B"],
+    "PUP CITE": [],
+  };
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Select Campus")),
-      body: ListView.builder(
-        itemCount: campuses.length,
-        itemBuilder: (context, index) {
-          final campus = campuses[index];
-          return ListTile(
-            title: Text(campus),
-            trailing: const Icon(Icons.arrow_forward),
-            onTap: () {
-              if (campus == "PUP MAIN") {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => BuildingSelectionPage()),
-                );
-              } else if (campus == "PUP CITE") {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => InfoPage(
-                      campus: campus,
-                      building: null,
-                    ),
-                  ),
-                );
-              }
-            },
-          );
-        },
-      ),
-    );
-  }
-}
-
-// ------------------ Building Selection Page ------------------
-
-class BuildingSelectionPage extends StatelessWidget {
-  final List<String> buildings = [
-    "Building A",
-    "Building B",
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Select Building")),
-      body: ListView.builder(
-        itemCount: buildings.length,
-        itemBuilder: (context, index) {
-          final building = buildings[index];
-          return ListTile(
-            title: Text(building),
-            trailing: const Icon(Icons.arrow_forward),
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => InfoPage(
-                    campus: "PUP MAIN",
-                    building: building,
-                  ),
-                ),
-              );
-            },
-          );
-        },
-      ),
-    );
-  }
-}
-
-// ------------------ Info Page ------------------
-
-class InfoPage extends StatelessWidget {
-  final String campus;
-  final String? building;
-
-  InfoPage({required this.campus, this.building});
-
-  // Example data, replace with your actual data source
-  final Map<String, Map<String, String>> infoData = {
-    "PUP CITE": {
-      "floor": "2nd Floor",
-      "desc": "PUP CITE main offices and rooms",
-    },
-    "Building A": {
-      "floor": "1st Floor",
-      "desc": "Building A rooms and offices",
-    },
-    "Building B": {
-      "floor": "3rd Floor",
-      "desc": "Building B rooms and offices",
-    },
-    "Building C": {
-      "floor": "4th Floor",
-      "desc": "Building C rooms and offices",
-    },
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    final key = building ?? campus;
-    final info = infoData[key] ?? {"floor": "N/A", "desc": "No information available"};
-
-    return Scaffold(
-      appBar: AppBar(title: Text(building != null ? building! : campus)),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("Floor: ${info['floor']}", style: const TextStyle(fontSize: 18)),
-            const SizedBox(height: 8),
-            Text("Description: ${info['desc']}", style: const TextStyle(fontSize: 16)),
+            // 🔹 Campus Dropdown
+            DropdownButtonFormField<String>(
+              value: selectedCampus,
+              decoration: const InputDecoration(
+                labelText: "Select Campus",
+                border: OutlineInputBorder(),
+              ),
+              items: campuses.map((campus) {
+                return DropdownMenuItem(value: campus, child: Text(campus));
+              }).toList(),
+              onChanged: (value) {
+                setState(() {
+                  selectedCampus = value;
+                  selectedBuilding = null;
+                });
+              },
+            ),
+            const SizedBox(height: 20),
+
+            // 🔹 Building Dropdown
+            if (selectedCampus == "PUP MAIN")
+              DropdownButtonFormField<String>(
+                value: selectedBuilding,
+                decoration: const InputDecoration(
+                  labelText: "Select Building",
+                  border: OutlineInputBorder(),
+                ),
+                items: buildings["PUP MAIN"]!.map((building) {
+                  return DropdownMenuItem(
+                    value: building,
+                    child: Text(building),
+                  );
+                }).toList(),
+                onChanged: (value) {
+                  setState(() {
+                    selectedBuilding = value;
+                  });
+
+                  if (value == "Building A") {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const BuildingAPage()),
+                    );
+                  } else if (value == "Building B") {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const BuildingBPage()),
+                    );
+                  }
+                },
+              ),
+
+            if (selectedCampus == "PUP CITE")
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const CiteBuildingPage()),
+                  );
+                },
+                child: const Text("Go to PUP CITE"),
+              ),
+          ],
+        ),
+      ),
+
+      // 🔹 Floating Action Button
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        shape: const CircleBorder(),
+        backgroundColor: Colors.black,
+        child: const Icon(Icons.camera_alt, color: Colors.white),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+
+      // 🔹 Persistent Bottom Navigation Bar
+      bottomNavigationBar: BottomAppBar(
+        color: Colors.yellow,
+        shape: const CircularNotchedRectangle(),
+        notchMargin: 8.0,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            IconButton(
+              icon: const Icon(Icons.home, color: Colors.black),
+              onPressed: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const UserDashboard(),
+                  ),
+                );
+              },
+            ),
+            IconButton(
+              icon: const Icon(Icons.location_on, color: Colors.black),
+              onPressed: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const CampusSelectionPage(),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(width: 48),
+            IconButton(
+              icon: const Icon(Icons.article, color: Colors.black),
+              onPressed: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => const UserInfo()),
+                );
+              },
+            ),
+            IconButton(
+              icon: const Icon(Icons.more_horiz, color: Colors.black),
+              onPressed: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => const UserMorePage()),
+                );
+              },
+            ),
           ],
         ),
       ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:my_app/User/user_info.dart';
-import 'package:my_app/User/user_dashboard.dart';
+import 'package:pup_sight/Capstone-Prototype/User/user_info.dart';
+import 'package:pup_sight/Capstone-Prototype/User/user_dashboard.dart';
 
 class UserMorePage extends StatefulWidget {
   const UserMorePage({super.key});
@@ -28,10 +28,18 @@ class _UserMorePageState extends State<UserMorePage> {
           crossAxisSpacing: 16,
           mainAxisSpacing: 16,
           children: [
-            _buildNeuButton("Edit Profile", Icons.person_outline, const EditProfilePage()),
-            _buildNeuButton("User Agreements", Icons.assignment, const UserAgreementsPage()),
+            _buildNeuButton(
+              "Edit Profile",
+              Icons.person_outline,
+              const EditProfilePage(),
+            ),
+            _buildNeuButton(
+              "User Agreements",
+              Icons.assignment,
+              const UserAgreementsPage(),
+            ),
             _buildNeuButton("Feedback", Icons.comment, const FeedbackPage()),
-            _buildNeuButton("Log Out", Icons.logout, const LogoutPage()), 
+            _buildNeuButton("Log Out", Icons.logout, const LogoutPage()),
           ],
         ),
       ),
@@ -59,8 +67,10 @@ class _UserMorePageState extends State<UserMorePage> {
               icon: const Icon(Icons.home, color: Colors.black),
               onPressed: () {
                 Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const UserDashboard()),
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const UserDashboard(),
+                  ),
                 );
               },
             ),
@@ -73,32 +83,29 @@ class _UserMorePageState extends State<UserMorePage> {
               icon: const Icon(Icons.article, color: Colors.black),
               onPressed: () {
                 Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const UserInfo()),
+                  context,
+                  MaterialPageRoute(builder: (context) => UserInfo()),
                 );
               },
             ),
             IconButton(
               icon: const Icon(Icons.more_horiz, color: Colors.black),
               onPressed: () {
-              if (ModalRoute.of(context)?.settings.name != '/more') {
+                if (ModalRoute.of(context)?.settings.name != '/more') {
                   Navigator.pushReplacementNamed(context, '/more');
-                  }
-                },
+                }
+              },
             ),
           ],
         ),
       ),
     );
-  } 
+  }
 
   Widget _buildNeuButton(String text, IconData icon, Widget page) {
     return GestureDetector(
       onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => page),
-        );
+        Navigator.push(context, MaterialPageRoute(builder: (context) => page));
       },
       child: Container(
         padding: const EdgeInsets.all(16),
@@ -143,23 +150,27 @@ class _UserMorePageState extends State<UserMorePage> {
 class EditProfilePage extends StatelessWidget {
   const EditProfilePage({super.key});
   @override
-  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text("Edit Profile")));
+  Widget build(BuildContext context) =>
+      Scaffold(appBar: AppBar(title: const Text("Edit Profile")));
 }
 
 class UserAgreementsPage extends StatelessWidget {
   const UserAgreementsPage({super.key});
   @override
-  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text("User Agreements")));
+  Widget build(BuildContext context) =>
+      Scaffold(appBar: AppBar(title: const Text("User Agreements")));
 }
 
 class FeedbackPage extends StatelessWidget {
   const FeedbackPage({super.key});
   @override
-  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text("Feedback")));
+  Widget build(BuildContext context) =>
+      Scaffold(appBar: AppBar(title: const Text("Feedback")));
 }
 
 class LogoutPage extends StatelessWidget {
   const LogoutPage({super.key});
   @override
-  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text("Log out")));
+  Widget build(BuildContext context) =>
+      Scaffold(appBar: AppBar(title: const Text("Log out")));
 }

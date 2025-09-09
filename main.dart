@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:my_app/Admin/admin_dashboard.dart';
-import 'package:my_app/User/user_dashboard.dart';
-import 'package:my_app/Staff/staff_dashboard.dart';
-import 'package:my_app/User/user_info.dart';
+import 'package:pup_sight/Capstone-Prototype/Admin/admin_dashboard.dart';
+import 'package:pup_sight/Capstone-Prototype/User/user_dashboard.dart';
+import 'package:pup_sight/Capstone-Prototype/Staff/staff_dashboard.dart';
+import 'package:pup_sight/Capstone-Prototype/User/user_info.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,14 +17,11 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 211, 207, 126)),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color.fromARGB(255, 211, 207, 126),
+        ),
       ),
-      home: UserInfo()
-
+      home: AdminDashboard(),
     );
   }
 }
-
-
-
